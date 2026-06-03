@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { WishItem, Friend, ReminderEvent, Settings, AppData, DateRule, MyProfile } from '../types';
+import type { WishItem, Friend, ReminderEvent, Settings, AppData, DateRule } from '../types';
 import { generateId } from '../utils/id';
 import { BUILT_IN_HOLIDAYS, LEGAL_HOLIDAYS } from '../data/holidays';
 

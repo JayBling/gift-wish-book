@@ -20,7 +20,7 @@ export default function Profile() {
   const [shareMsg, setShareMsg] = useState('');
   const avatarFileRef = useRef<HTMLInputElement>(null);
 
-  const saveProfile = () => { useAppStore.setState((s) => ({ profile: { name: name.trim(), avatar } })); setEditing(false); };
+  const saveProfile = () => { useAppStore.setState(() => ({ profile: { name: name.trim(), avatar } })); setEditing(false); };
 
   const handleAvatarUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]; if (!file) return;

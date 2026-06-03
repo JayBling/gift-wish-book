@@ -19,7 +19,7 @@ function getEventDate(event: ReminderEvent): Date | null {
       return getNextLunarDate(rule.month, rule.day) || null;
     }
     case 'yearly': {
-      const [y, m, d] = rule.date.split('-').map(Number);
+      const [, m, d] = rule.date.split('-').map(Number);
       const thisYear = new Date(now.getFullYear(), m - 1, d);
       if (thisYear >= new Date(now.getFullYear(), now.getMonth(), now.getDate())) {
         return thisYear;

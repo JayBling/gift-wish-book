@@ -4,7 +4,6 @@ import Modal from '../components/common/Modal';
 import ConfirmDialog from '../components/common/ConfirmDialog';
 import EmptyState from '../components/common/EmptyState';
 import YearCalendar from '../components/reminder/YearCalendar';
-import { generateId } from '../utils/id';
 import type { ReminderEvent, DateRule } from '../types';
 
 type TabKind = 'all' | 'holiday' | 'birthday' | 'custom';
@@ -26,7 +25,7 @@ export default function HolidayCalendar() {
   const [form, setForm] = useState({
     name: '',
     type: 'custom' as 'holiday' | 'birthday' | 'custom' | 'legal',
-    kind: 'solar' as 'solar' | 'lunar' | 'yearly',
+    kind: 'solar' as 'solar' | 'lunar' | 'yearly' | 'once',
     month: '1',
     day: '1',
     date: '',
@@ -80,10 +79,10 @@ export default function HolidayCalendar() {
     setEditingEvent(event);
     const rule = event.dateRule;
     setForm({
-      name: event.name, type: event.type, kind: rule.kind,
-      month: rule.kind === 'solar' || rule.kind === 'lunar' ? String(rule.month) : '1',
-      day: rule.kind === 'solar' || rule.kind === 'lunar' ? String(rule.day) : '1',
-      date: rule.kind === 'yearly' || rule.kind === 'once' ? rule.date : '',
+      name: event.name, type: event.type, kind: rule.kind as 'solar' | 'lunar' | 'yearly' | 'once',
+      month: rule.kind === 'solar' || rule.kind === 'lunar' ? String((rule as any).month) : '1',
+      day: rule.kind === 'solar' || rule.kind === 'lunar' ? String((rule as any).day) : '1',
+      date: rule.kind === 'yearly' || rule.kind === 'once' ? (rule as any).date : '',
       friendId: event.friendId || '', reminderDays: event.reminderDays.join(','),
       description: event.description || '', color: event.color || '#3b82f6',
     });

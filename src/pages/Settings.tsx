@@ -1,7 +1,7 @@
 import { useState, useRef } from 'react';
 import { useAppStore } from '../store/useAppStore';
 import Modal from '../components/common/Modal';
-import { exportAllData, downloadFile, copyToClipboard, exportMyWishlist } from '../utils/export';
+import { downloadFile, copyToClipboard, exportMyWishlist } from '../utils/export';
 
 export default function Settings() {
   const settings = useAppStore((s) => s.settings);
