@@ -28,7 +28,10 @@ jobs:
           npm install
           npm run build
 
-      - name: Sync & build APK
+      - name: Copy web assets to Android
+        run: cp -r dist/* android/app/src/main/assets/public/
+
+      - name: Build APK
         working-directory: android
         run: |
           chmod +x gradlew
