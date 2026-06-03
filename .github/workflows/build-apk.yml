@@ -21,7 +21,12 @@ jobs:
           java-version: '17'
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3.2.1
+        run: |
+          ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
+          ANDROID_HOME=$ANDROID_SDK_ROOT
+          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT" >> $GITHUB_ENV
+          echo "ANDROID_HOME=$ANDROID_HOME" >> $GITHUB_ENV
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > android/local.properties
 
       - name: Install & Build
         run: |
