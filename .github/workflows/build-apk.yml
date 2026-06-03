@@ -23,13 +23,13 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3.2.1
 
-      - name: Install deps & build
+      - name: Install & Build
         run: |
           npm install
           npm run build
 
-      - name: Copy web assets to Android
-        run: cp -r dist/* android/app/src/main/assets/public/
+      - name: Capacitor Sync
+        run: npx cap sync android
 
       - name: Build APK
         working-directory: android
