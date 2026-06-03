@@ -22,6 +22,7 @@ export interface Friend {
   relation?: string;
   notes?: string;
   createdAt: string;
+  lastImported?: string; // 最后一次导入/更新愿望清单的时间
 }
 
 // ============ 日期规则 ============
@@ -35,8 +36,10 @@ export type DateRule =
 export interface ReminderEvent {
   id: string;
   name: string;
+  description?: string;
+  color?: string;
   dateRule: DateRule;
-  type: 'holiday' | 'birthday' | 'custom';
+  type: 'holiday' | 'birthday' | 'custom' | 'legal';
   friendId?: string;
   reminderDays: number[];
   enabled: boolean;
@@ -66,8 +69,15 @@ export interface UpcomingReminder {
   targetDate: Date;
 }
 
+// ============ 个人资料 ============
+export interface MyProfile {
+  name: string;
+  avatar: string;
+}
+
 // ============ 应用全部数据 ============
 export interface AppData {
+  profile: MyProfile;
   myWishlist: WishItem[];
   friends: Friend[];
   events: ReminderEvent[];

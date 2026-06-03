@@ -25,7 +25,7 @@ export default function WishItemCard({ item, onEdit, onDelete, readOnly, showPic
   const priority = priorityConfig[item.priority];
 
   return (
-    <div className="card group hover:shadow-md transition-shadow">
+    <div className="card group hover:shadow-card-hover transition-shadow">
       <div className="flex gap-4">
         {/* 图片 */}
         <div className="w-20 h-20 rounded-xl bg-gray-100 flex-shrink-0 overflow-hidden">
@@ -71,7 +71,7 @@ export default function WishItemCard({ item, onEdit, onDelete, readOnly, showPic
             )}
             {item.purchaseLink && (
               <a
-                href={item.purchaseLink}
+                href={item.purchaseLink.startsWith('http') ? item.purchaseLink : `https://${item.purchaseLink}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-xs text-primary-500 hover:text-primary-600 underline"

@@ -25,7 +25,7 @@ export default function ReminderCard({ reminder }: Props) {
 
   return (
     <div
-      className={`card border-l-4 ${urgencyClass} hover:shadow-md transition-shadow cursor-pointer`}
+      className={`card border-l-4 ${urgencyClass} hover:shadow-card-hover transition-shadow cursor-pointer`}
       onClick={() => {
         if (friend) {
           navigate(`/friend/${friend.id}`);

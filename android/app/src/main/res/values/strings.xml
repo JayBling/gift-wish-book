@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">礼物小手账</string>
+    <string name="title_activity_main">礼物小手账</string>
+    <string name="package_name">com.giftwishbook.app</string>
+    <string name="custom_url_scheme">com.giftwishbook.app</string>
+</resources>

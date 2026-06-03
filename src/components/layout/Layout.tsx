@@ -4,7 +4,7 @@ import { useReminders } from '../../hooks/useReminders';
 
 const navItems = [
   { path: '/', label: '首页', icon: '🏠' },
-  { path: '/my-wishlist', label: '我的愿望', icon: '💝' },
+  { path: '/profile', label: '我的', icon: '👤' },
   { path: '/friends', label: '好友', icon: '👥' },
   { path: '/holidays', label: '节日', icon: '📅' },
   { path: '/settings', label: '设置', icon: '⚙️' },
@@ -16,29 +16,28 @@ export default function Layout() {
   const friends = useAppStore((s) => s.friends);
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
+    <div className="min-h-screen bg-white flex flex-col">
+      {/* Google 四色顶条 */}
+      <div className="h-1 bg-gradient-to-r from-blue-500 via-red-500 via-yellow-500 to-green-500 sticky top-0 z-50" />
       {/* 顶部栏 */}
-      <header className="bg-white border-b border-gray-100 sticky top-0 z-40 shadow-sm">
+      <header className="bg-white sticky top-1 z-40">
         <div className="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="text-2xl">🎁</span>
-            <h1 className="text-lg font-bold text-gray-800">礼物小手账</h1>
+            <h1 className="text-lg font-medium text-gray-800 tracking-tight">礼物小手账</h1>
           </div>
-          <div className="flex items-center gap-1 text-xs text-gray-400">
-            <span>💝 {myWishlist.length}</span>
-            <span className="mx-1">·</span>
-            <span>👥 {friends.length}</span>
+          <div className="flex items-center gap-3 text-xs text-gray-500">
+            <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-primary-500" />{myWishlist.length} 愿望</span>
+            <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-success-500" />{friends.length} 好友</span>
             {reminders.length > 0 && (
-              <>
-                <span className="mx-1">·</span>
-                <span className="text-primary-500 font-medium">{reminders.length} 个提醒</span>
-              </>
+              <span className="flex items-center gap-1 text-primary-500 font-medium">
+                <span className="w-1.5 h-1.5 rounded-full bg-accent-500 animate-pulse" />{reminders.length} 提醒
+              </span>
             )}
           </div>
         </div>
       </header>
 
-      {/* 主体 */}
       <main className="flex-1 pb-20 sm:pb-6 sm:pl-16">
         <div className="max-w-5xl mx-auto px-4 py-4">
           <Outlet />
@@ -54,10 +53,8 @@ export default function Layout() {
               to={item.path}
               end={item.path === '/'}
               className={({ isActive }) =>
-                `flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl transition-colors ${
-                  isActive
-                    ? 'text-primary-500'
-                    : 'text-gray-400 hover:text-gray-600'
+                `flex flex-col items-center gap-0.5 px-3 py-1 rounded-2xl transition-all duration-200 ${
+                  isActive ? 'text-primary-500' : 'text-gray-400 hover:text-gray-600'
                 }`
               }
             >
@@ -76,10 +73,8 @@ export default function Layout() {
             to={item.path}
             end={item.path === '/'}
             className={({ isActive }) =>
-              `flex flex-col items-center gap-0.5 w-12 py-2 rounded-xl transition-colors ${
-                isActive
-                  ? 'text-primary-500 bg-primary-50'
-                  : 'text-gray-400 hover:text-gray-600 hover:bg-gray-50'
+              `flex flex-col items-center gap-0.5 w-12 py-2 rounded-2xl transition-all duration-200 ${
+                isActive ? 'text-primary-500 bg-primary-50' : 'text-gray-400 hover:text-gray-600 hover:bg-gray-50'
               }`
             }
           >

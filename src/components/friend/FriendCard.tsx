@@ -11,7 +11,7 @@ export default function FriendCard({ friend, onEdit, onDelete }: Props) {
   const navigate = useNavigate();
 
   return (
-    <div className="card hover:shadow-md transition-shadow">
+    <div className="card hover:shadow-card-hover transition-shadow">
       <div className="flex items-center gap-4">
         {/* 头像 */}
         <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary-100 to-warm-100 flex items-center justify-center text-3xl flex-shrink-0">
@@ -34,6 +34,9 @@ export default function FriendCard({ friend, onEdit, onDelete }: Props) {
               {friend.wishlist.length} 个愿望
             </span>
           </div>
+          {friend.notes && (
+            <p className="text-xs text-gray-400 mt-1 truncate">📝 {friend.notes}</p>
+          )}
         </div>
 
         {/* 操作 */}
